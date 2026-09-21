@@ -1,0 +1,44 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="{{ settings.color_ink }}">
+
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+
+    {% if page_description %}
+      <meta name="description" content="{{ page_description | escape }}">
+    {% endif %}
+
+    {{ content_for_header }}
+
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+    <style>
+      :root {
+        --paper: {{ settings.color_paper | default: '#ffffff' }};
+        --ink: {{ settings.color_ink | default: '#121212' }};
+        --muted: {{ settings.color_muted | default: '#6f6b66' }};
+        --line: {{ settings.color_line | default: '#e8e2da' }};
+        --soft: {{ settings.color_soft | default: '#f7f0e7' }};
+        --sage: {{ settings.color_accent | default: '#78956f' }};
+      }
+    </style>
+    <script src="{{ 'theme.js' | asset_url }}" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#MainContent">Skip to content</a>
+    <div class="site-shell">
+      {% sections 'header-group' %}
+      <main id="MainContent" class="main" role="main">
+        {{ content_for_layout }}
+      </main>
+      {% sections 'footer-group' %}
+    </div>
+  </body>
+</html>

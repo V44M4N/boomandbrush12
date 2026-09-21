@@ -1,0 +1,17 @@
+<a class="product-card" href="{{ product.url }}">
+  <div class="product-media">
+    {% if product.featured_image != blank %}
+      {{ product.featured_image | image_url: width: 800 | image_tag: loading: 'lazy', sizes: '(min-width: 960px) 25vw, 50vw', alt: product.title }}
+    {% endif %}
+  </div>
+  <div class="product-info">
+    <span class="product-title">{{ product.title }}</span>
+    <span class="product-price">
+      {% if product.price_varies %}
+        From {{ product.price_min | money }}
+      {% else %}
+        {{ product.price | money }}
+      {% endif %}
+    </span>
+  </div>
+</a>

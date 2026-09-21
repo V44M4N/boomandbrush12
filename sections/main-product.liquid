@@ -1,0 +1,77 @@
+<section class="product-detail">
+  <div>
+    {% if product.images.size > 0 %}
+      <div class="product-gallery">
+        {% for image in product.images %}
+          {% assign image_alt = image.alt | default: product.title %}
+          <div class="product-media">
+            {{ image | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 960px) 52vw, 100vw', alt: image_alt }}
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="product-media product-placeholder"></div>
+    {% endif %}
+  </div>
+
+  <div class="product-panel">
+    {% if product.collections.first %}
+      <a class="product-price" href="{{ product.collections.first.url }}">{{ product.collections.first.title }}</a>
+    {% endif %}
+    <h1>{{ product.title }}</h1>
+    <div class="product-price product-detail-price">{{ product.selected_or_first_available_variant.price | money }}</div>
+
+    {% if product.description != blank %}
+      <div class="rte">{{ product.description }}</div>
+    {% endif %}
+
+    <div class="stock-line">
+      {% if product.selected_or_first_available_variant.available %}
+        In stock
+      {% else %}
+        Sold out
+      {% endif %}
+    </div>
+
+    {% form 'product', product, class: 'product-form' %}
+      {% unless product.has_only_default_variant %}
+        <label class="field">
+          <span>Options</span>
+          <select name="id">
+            {% for variant in product.variants %}
+              <option
+                value="{{ variant.id }}"
+                {% if variant == product.selected_or_first_available_variant %}selected{% endif %}
+                {% unless variant.available %}disabled{% endunless %}
+              >
+                {{ variant.title }} - {{ variant.price | money }}
+              </option>
+            {% endfor %}
+          </select>
+        </label>
+      {% else %}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+      {% endunless %}
+
+      <label class="field quantity-field">
+        <span>Quantity</span>
+        <input type="number" name="quantity" value="1" min="1">
+      </label>
+
+      <button class="button" type="submit" {% unless product.selected_or_first_available_variant.available %}disabled{% endunless %}>
+        {% if product.selected_or_first_available_variant.available %}
+          Add to cart
+        {% else %}
+          Sold out
+        {% endif %}
+      </button>
+      {{ form | payment_button }}
+    {% endform %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product"
+}
+{% endschema %}

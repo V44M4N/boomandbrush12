@@ -1,0 +1,41 @@
+<header class="header">
+  <nav class="nav" aria-label="Main navigation">
+    {% for link in section.settings.menu.links %}
+      <a href="{{ link.url }}">{{ link.title }}</a>
+    {% endfor %}
+  </nav>
+
+  <a class="brand" href="{{ routes.root_url }}">
+    {% if settings.logo != blank %}
+      {{ settings.logo | image_url: width: 360 | image_tag: class: 'brand-logo', alt: shop.name }}
+    {% else %}
+      {{ shop.name }}
+    {% endif %}
+  </a>
+
+  <div class="actions">
+    {% if shop.customer_accounts_enabled %}
+      <a class="icon-button" href="{{ routes.account_url }}" aria-label="Account">
+        {% render 'icon-user' %}
+      </a>
+    {% endif %}
+    <a class="icon-button cart-link" href="{{ routes.cart_url }}" aria-label="Cart">
+      {% render 'icon-cart' %}
+      <span class="cart-count" aria-label="{{ cart.item_count }} items in cart">{{ cart.item_count }}</span>
+    </a>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

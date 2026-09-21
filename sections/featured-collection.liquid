@@ -1,0 +1,61 @@
+{% assign featured_collection = section.settings.collection %}
+
+<section class="section">
+  <div class="section-header">
+    <h2>{{ section.settings.heading }}</h2>
+    {% if section.settings.body != blank %}
+      <p>{{ section.settings.body }}</p>
+    {% endif %}
+  </div>
+
+  <div class="product-grid">
+    {% if featured_collection != blank and featured_collection.products_count > 0 %}
+      {% for product in featured_collection.products limit: section.settings.products_to_show %}
+        {% render 'product-card', product: product %}
+      {% endfor %}
+    {% else %}
+      {% for product in collections.all.products limit: section.settings.products_to_show %}
+        {% render 'product-card', product: product %}
+      {% endfor %}
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured collection",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Featured work"
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Body",
+      "default": "Limited drops, prints, merch, original pieces, and handmade objects ready to ship."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "label": "Products to show",
+      "default": 8
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured collection"
+    }
+  ]
+}
+{% endschema %}

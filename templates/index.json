@@ -1,0 +1,31 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "eyebrow": "Creative shop",
+        "heading": "Art for soft walls and everyday rituals.",
+        "body": "Prints, illustrated merchandise, original artwork, commissions, letters, and handmade crochet pieces shaped in a warm, minimal creative language.",
+        "button_label": "Shop the collection",
+        "button_link": "/collections/all"
+      }
+    },
+    "collections": {
+      "type": "collection-list",
+      "settings": {
+        "heading": "Shop by category",
+        "body": "A quiet art-first browsing flow, expanded for handmade objects."
+      }
+    },
+    "featured": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "Featured work",
+        "body": "Limited drops, prints, merch, original pieces, and handmade objects ready to ship.",
+        "collection": "frontpage",
+        "products_to_show": 8
+      }
+    }
+  },
+  "order": ["hero", "collections", "featured"]
+}

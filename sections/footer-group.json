@@ -1,0 +1,14 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "body": "Art objects, tender prints, custom work, and handmade pieces from Boom & Brush.",
+        "menu": "footer"
+      }
+    }
+  },
+  "order": ["footer"]
+}
